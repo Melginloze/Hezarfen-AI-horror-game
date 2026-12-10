@@ -138,3 +138,4 @@ crashlytics-build.properties
 /[Aa]ssets/[Ss]ceneDependencyCache*
 Assets/Game/Resources/
 Assets/Game/Resources.meta
+/.vscode
