@@ -2,15 +2,76 @@ using UnityEngine;
 
 public class Flashlight : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField]
+    private Light _light;
+
+    [SerializeField]
+    private PlayerCharacter _owner;
+
+    [SerializeField]
+    private float _initialBatteryLevel = 100f;
+
+    [SerializeField]
+    private float _batteryDrainRate = 5f;
+
+    private float _batteryLevel;
+
+    public bool HasFlashlight => _owner.Inventory.CheckItem("Flashlight_001");
+    public bool HasBattery => _batteryLevel > 0;
+
+    private void Awake()
     {
-        
+        _batteryLevel = _initialBatteryLevel;
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        
+        UpdateFlashlightRotation();
+        UpdateBatteryLevel();
+    }
+
+    public void UseFlashlight()
+    {
+        if (HasFlashlight == true && _light != null)
+        {
+            if (HasBattery == true)
+            {
+                _light.enabled = !_light.enabled;
+            }
+            else
+            {
+                _light.enabled = false;
+            }
+        }
+    }
+
+    private void UpdateFlashlightRotation()
+    {
+        if (_light != null && Camera.main != null)
+        {
+            _light.transform.rotation = Camera.main.transform.rotation;
+        }
+    }
+
+    private void UpdateBatteryLevel()
+    {
+        if (_light != null && _light.enabled == true)
+        {
+            if (HasBattery == true)
+            {
+                _batteryLevel -= _batteryDrainRate * Time.deltaTime;
+            }
+            else
+            {
+                _batteryLevel = 0;
+                _light.enabled = false;
+            }
+        }
+    }
+
+    public void RefillBatteryLevel()
+    {
+        _batteryLevel = _initialBatteryLevel;
+        Debug.Log("Baterai senter penuh kembali!");
     }
 }
