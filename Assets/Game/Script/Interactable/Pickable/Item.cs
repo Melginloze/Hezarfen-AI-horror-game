@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class Item : MonoBehaviour, IInteractable, IPickable
 {
@@ -7,6 +8,8 @@ public class Item : MonoBehaviour, IInteractable, IPickable
 
     [SerializeField]
     private string _itemName;
+
+    public UnityEvent OnItemPicked;
 
     public string ID => _id;
     public string ItemName => _itemName;
@@ -19,6 +22,7 @@ public class Item : MonoBehaviour, IInteractable, IPickable
     public virtual void Pickup(PlayerCharacter character)
     {
         character.Inventory.AddItem(this);
+        OnItemPicked?.Invoke();
         gameObject.SetActive(false);
     }
 }

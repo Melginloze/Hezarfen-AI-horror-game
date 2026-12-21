@@ -1,8 +1,8 @@
+using System.Collections;
 using UnityEngine;
 
 public class PlayerCharacterStamina : MonoBehaviour
 {
-    // Membuat variable untuk reference ke script PlayerCharacterMovement
     [SerializeField]
     private PlayerCharacterMovement _characterMovement;
 
@@ -15,43 +15,85 @@ public class PlayerCharacterStamina : MonoBehaviour
     [SerializeField]
     private float _staminaRegenValue = 15f;
 
-    private float _currentStamina;
+    [SerializeField]
+    private AudioSource _breathingAudio;
 
-    private void Awake()
+    private float _currentStamina;
+    private Coroutine _stopRegenCoroutine;
+    private bool _needHideUI;
+
+    private void Start()
     {
-        // Di awal game stamina player diset menjadi maksimum
         _currentStamina = _maxStamina;
+        if (HUDManager.Instance != null && HUDManager.Instance.StaminaUI != null)
+        {
+            HUDManager.Instance.StaminaUI.SetStaminaFill(_currentStamina, _maxStamina);
+            HUDManager.Instance.StaminaUI.SetVisible(false);
+        }
     }
 
     public void CalculateStamina()
     {
-        // Mengecek apakah character sedang sprint atau tidak
         if (_characterMovement.IsSprint)
         {
-            // Jika sedang sprint dan stamina masih ada, stamina dikurangi
+            if (_stopRegenCoroutine != null)
+            {
+                StopCoroutine(_stopRegenCoroutine);
+                _stopRegenCoroutine = null;
+            }
+
+            _needHideUI = true;
+
             if (_currentStamina > 0f)
             {
                 _currentStamina = _currentStamina - _sprintStaminaCost * Time.deltaTime;
             }
             else
             {
-                // Jika stamina habis, player berhenti sprint
                 _characterMovement.SetSprint(false);
             }
         }
         else
         {
-            // Jika tidak sedang sprint, stamina diisi kembali secara bertahap
-            _currentStamina = _currentStamina + _staminaRegenValue * Time.deltaTime;
+            if (_currentStamina < _maxStamina)
+            {
+                _currentStamina = _currentStamina + _staminaRegenValue * Time.deltaTime;
+                _needHideUI = true;
+            }
+            else if (_needHideUI && _stopRegenCoroutine == null)
+            {
+                _stopRegenCoroutine = StartCoroutine(StopRegenStaminaWait());
+            }
         }
 
-        // Membatasi stamina agar tidak kurang dari 0 dan tidak lebih dari maksimum
         _currentStamina = Mathf.Clamp(_currentStamina, 0f, _maxStamina);
+
+        if (HUDManager.Instance != null && HUDManager.Instance.StaminaUI != null)
+        {
+            HUDManager.Instance.StaminaUI.SetStaminaFill(_currentStamina, _maxStamina);
+        }
+
+        if (_breathingAudio != null)
+        {
+            _breathingAudio.volume = 1f - (_currentStamina / _maxStamina);
+        }
+    }
+
+    private IEnumerator StopRegenStaminaWait()
+    {
+        yield return new WaitForSeconds(1f);
+
+        if (HUDManager.Instance != null && HUDManager.Instance.StaminaUI != null)
+        {
+            HUDManager.Instance.StaminaUI.SetVisible(false);
+        }
+
+        _needHideUI = false;
+        _stopRegenCoroutine = null;
     }
 
     private void Update()
     {
-        // Menghitung stamina terus menerus sepanjang game
         CalculateStamina();
     }
 }
