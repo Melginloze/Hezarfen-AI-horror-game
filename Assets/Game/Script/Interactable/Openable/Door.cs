@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public abstract class Door : MonoBehaviour, IInteractable, IOpenable
 {
@@ -16,6 +17,8 @@ public abstract class Door : MonoBehaviour, IInteractable, IOpenable
 
     [SerializeField]
     private string _keyId;
+
+    public UnityEvent OnDoorOpen;
 
     private bool _isOpen;
 
@@ -47,6 +50,7 @@ public abstract class Door : MonoBehaviour, IInteractable, IOpenable
         else
         {
             Open();
+            OnDoorOpen?.Invoke();
         }
     }
 

@@ -22,7 +22,20 @@ public class GhostCollisionDetector : MonoBehaviour
             return;
         }
 
-        if (other.CompareTag(_playerTag) && GameEventManager.Instance != null)
+        if (!other.CompareTag(_playerTag))
+        {
+            return;
+        }
+
+        PlayerCharacter player = other.GetComponentInParent<PlayerCharacter>();
+        if (player != null)
+        {
+            _hasTriggered = true;
+            player.Die();
+            return;
+        }
+
+        if (GameEventManager.Instance != null)
         {
             _hasTriggered = true;
             GameEventManager.Instance.TriggerEvent(_gameOverEventId);
