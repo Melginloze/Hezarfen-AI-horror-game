@@ -1,0 +1,34 @@
+Low Poly Furniture - FREE SAMPLER - AssetSmithy
+
+18 models (one or two from every room of the full pack) for a modern, cozy home: living room, kitchen, dining room, bedroom, bathroom, office, kids room,
+hallway & laundry, decoration & lighting. All of them share ONE palette texture (Textures/palette_furniture.png,
+256 px, point filter) and ONE material, plus one transparent material for glass.
+Scale: 1 unit = 1 meter. Pivot: bottom center (wall parts: back center, ceiling lamps: top center).
+Every prefab has Mesh Colliders.
+
+Render pipelines
+The two materials in "Materials" are set up for URP (Universal Render Pipeline), the default in Unity 6.
+Using the Built-in Render Pipeline or HDRP? Open the folder "Render Pipelines", double-click
+"Built-in Materials.unitypackage" or "HDRP Materials.unitypackage" and click Import.
+It replaces the materials with versions for your pipeline. The HDRP package also gives the demo scenes
+HDRP lighting (physically based sky, fixed exposure, sun in lux).
+
+Doors, drawers and lids
+9 models have 21 movable parts: cabinet and appliance doors, drawers, the toilet lid, toy box,
+bread box and trash can. Each of these prefabs has an Animator. Every movable part has its own bool
+"Open_<Part>" (for example "Open_Door_1", "Open_Drawer_2"): true opens just that part, false closes it. The bool
+"Open" opens all parts of the prop at once. 1 second each; parts move independently, also at the same time.
+Doors and lids turn on their hinges, drawers slide out. Every Animator has a float "Speed" (1 = one second,
+2 = twice as fast).
+
+Demo scenes
+Scenes/Demo_AllProps.unity - all models, room by room.
+Scenes/Demo_Animations.unity - the 9 models with doors, drawers and lids. Press Play, click a door, drawer or lid
+to open or close just that part, click the body of a piece to open or close all its parts, press Space to open or
+close everything. The small demo script (Scripts/FurnitureAnimationDemo.cs)
+works with the Input Manager and the Input System package; the prefabs themselves need no script.
+
+Want more? The full pack "180+ Low Poly Furniture & Home Interior Props" on assetsmithy.itch.io: 183 models for 9 rooms, 36 of them with 78 opening doors, drawers and lids,
+eight furnished demo rooms, same palette, same folders - it simply extends this sampler.
+
+Questions: contact@assetsmithy.com
